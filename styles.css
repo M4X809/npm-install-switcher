@@ -1,0 +1,124 @@
+.install-switcher {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	/* Use transform instead of margin/padding for better performance */
+	will-change: transform;
+}
+
+.install-switcher select {
+	padding: 2px 6px;
+	font-size: 0.9rem;
+	border-radius: 4px;
+	/* Use CSS custom properties for dark mode compatibility */
+	border: 1px solid var(--border-color, #ccc);
+	background: var(--background-color, white);
+	color: var(--text-color, inherit);
+	cursor: pointer;
+	/* Optimize for better rendering */
+	-webkit-appearance: none;
+	appearance: none;
+	/* Use transform for better performance */
+	transform: translateZ(0);
+}
+
+.install-switcher select:focus {
+	/* Add focus styles that work with dark mode */
+	outline: 2px solid var(--focus-color, #007acc);
+	outline-offset: 2px;
+}
+
+.install-switcher code {
+	/* Use CSS custom properties for dark mode compatibility */
+	background: var(--code-background, #f6f8fa);
+	color: var(--code-text-color, inherit);
+	padding: 4px 8px;
+	border-radius: 4px;
+	font-family: monospace;
+	/* Optimize for better rendering */
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	/* Use transform for better performance */
+	transform: translateZ(0);
+	/* Add border for better visibility in dark mode */
+	border: 1px solid var(--code-border-color, transparent);
+	/* Add hover effects for clickable code */
+	transition: all 0.2s ease-in-out;
+	cursor: pointer;
+}
+
+.install-switcher code:hover {
+	background: var(--code-hover-background, #e1e4e8);
+	transform: translateY(-1px);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.install-switcher code:active {
+	transform: translateY(0);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Check icon styles */
+.copy-check {
+	position: absolute;
+	right: -20px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #28a745;
+	font-weight: bold;
+	font-size: 14px;
+	opacity: 0;
+	transition: opacity 0.3s ease-in-out;
+	pointer-events: none;
+	z-index: 10;
+}
+
+/* Dark Reader compatibility - comprehensive targeting */
+[data-darkreader-inline-bgcolor] .install-switcher select,
+[data-darkreader-inline-color] .install-switcher select,
+[data-darkreader-inline-border] .install-switcher select,
+.dark .install-switcher select,
+[data-theme="dark"] .install-switcher select {
+	background: var(--darkreader-bg, #2d2d2d) !important;
+	color: var(--darkreader-text, #e0e0e0) !important;
+	border-color: var(--darkreader-border, #555) !important;
+}
+
+[data-darkreader-inline-bgcolor] .install-switcher code,
+[data-darkreader-inline-color] .install-switcher code,
+[data-darkreader-inline-border] .install-switcher code,
+.dark .install-switcher code,
+[data-theme="dark"] .install-switcher code {
+	background: var(--darkreader-bg, #1e1e1e) !important;
+	color: var(--darkreader-text, #e0e0e0) !important;
+	border-color: var(--darkreader-border, #444) !important;
+}
+
+/* Dark mode hover effects */
+[data-darkreader-inline-bgcolor] .install-switcher code:hover,
+[data-darkreader-inline-color] .install-switcher code:hover,
+[data-darkreader-inline-border] .install-switcher code:hover,
+.dark .install-switcher code:hover,
+[data-theme="dark"] .install-switcher code:hover {
+	background: var(--darkreader-bg, #2a2a2a) !important;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Additional Dark Reader fallbacks */
+html[data-darkreader-scheme="dark"] .install-switcher select {
+	background: #2d2d2d !important;
+	color: #e0e0e0 !important;
+	border-color: #555 !important;
+}
+
+html[data-darkreader-scheme="dark"] .install-switcher code {
+	background: #1e1e1e !important;
+	color: #e0e0e0 !important;
+	border-color: #444 !important;
+}
+
+html[data-darkreader-scheme="dark"] .install-switcher code:hover {
+	background: #2a2a2a !important;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}

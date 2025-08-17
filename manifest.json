@@ -1,0 +1,14 @@
+{
+	"manifest_version": 3,
+	"name": "NPM Install Switcher",
+	"version": "1.0.0",
+	"description": "Turn the npm install command box on npmjs.com into a dropdown for different package managers.",
+	"content_scripts": [
+		{
+			"matches": ["*://www.npmjs.com/*"],
+			"js": ["content.js"],
+			"css": ["styles.css"]
+		}
+	],
+	"permissions": ["storage"]
+}
